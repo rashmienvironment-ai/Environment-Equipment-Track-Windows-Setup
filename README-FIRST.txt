@@ -1,89 +1,41 @@
-ENVIRONMENT EQUIPMENT TRACK - WINDOWS SETUP V2.6.2
+ENVIRONMENT EQUIPMENT TRACK - WINDOWS SETUP V2.6.6
 ==================================================
+For Windows 10/11 x64.
 
-MULTI-CEMS SHUTDOWN REPORTS
----------------------------
-The Reports page now supports this workflow:
-1. Select "Shutdown history".
-2. Select the "CEMS" category.
-3. Open "CEMS stations" and tick one or more stations.
-4. Select the From and To dates.
-5. Click Apply.
+UPGRADE
+1. Close the existing app. If it is still in the Windows notification area,
+   right-click its icon and choose "Exit and stop AQI collection".
+2. Extract this complete ZIP into a new folder.
+3. Double-click "Verify and Start Setup.cmd" in the extracted folder.
+4. Select your existing installation root and leave "Reset to a blank
+   database" unticked to retain your saved data.
+5. Leave "Start background AQI collection when I sign in" selected to resume
+   collection automatically at Windows sign-in.
 
-The selected CEMS stations and date range are used for the on-screen report,
-Export XLSX and Print / PDF.
+PANCHRULIA AQI
+The app checks C:\DisplayServer\Display.txt every 30 seconds. To change the
+file, sign in as Administrator, open User management, enter the full path
+under Panchrulia AQI source and click "Save source and check file".
 
-SAVED SHUTDOWN DETAILS
-----------------------
-- Search by station, shutdown date, light-up date, note or status.
-- Filter records by Scheduled, In Progress or Completed status.
-- Clear both filters with one button.
-- Delete now performs one protected database save and automatically rolls back
-  if Windows cannot complete the save.
+The latest sample is shown on the Panchrulia AQI page. Automatic calendar and
+report entries use the average of each pollutant's available samples for the
+date. Manual and previously imported daily readings take priority.
+The source timestamp is treated as India Standard Time.
 
-VIDEO-STYLE SIDEBAR
--------------------
-- On desktop, the sidebar collapses to a narrow icon-only rail.
-- Moving the cursor over that rail opens the sidebar automatically.
-- Moving the cursor away closes it automatically.
-- The main page automatically expands into the available space.
-- Hover over an icon to see its menu name.
-- On smaller screens, the sidebar still closes fully with an overlay.
+Supported example (on one line):
+2026-12-02 11:13:00 Panchrulia CAAQMS : PM10-43 ug/m3, PM2.5-17.3 ug/m3, SO2-6.8 ug/m3, NO-2.4 ug/m3, NO2-7.6 ug/m3
+DD/MM/YYYY dates also work. Additional parameters are ignored.
 
-GLOBAL DELETE FIX
------------------
-Equipment, certificate, AQI, shutdown and user deletion now use one protected
-database save and a non-blocking in-app confirmation. The interface lock is
-always released after completion, adding or deleting again works immediately,
-and failed writes automatically restore the data.
+Closing the window keeps collection running from the notification area.
+Right-click the icon to reopen the app or stop the collector. The PC must
+be awake and a Windows user must be signed in. A sample overwritten while the
+collector is stopped can be recovered only if the source retains that sample.
 
-SHUTDOWN EXCEL HISTORY IMPORT
------------------------------
-The Shutdowns page includes:
-- Excel template download with a separate Instructions sheet.
-- Import of previous CEMS shutdown history from .xlsx or .xls files.
-- Excel date cells and DD/MM/YYYY HH:MM text date support.
-- Required-column and row-level validation.
-- Duplicate protection using station name and shutdown date/time.
-- Automatic database safety backup before valid rows are inserted.
+DATA
+The active database remains in data\database.json under the installation
+root. Sample timestamps and values are kept in data\aqi-collector.json.
+Use Backup & Restore for the main database and keep the collector journal if
+you need to retain the individual automatic samples when moving computers.
 
-BLANK DATABASE AND RESTORE
---------------------------
-"Reset to a blank database" is optional and off by default. Leave it clear to
-preserve the active database. If selected, setup first moves existing data to
-the Backups folder, retains login accounts, and clears operational records.
-
-To restore a JSON backup after installation:
-1. Sign in as Administrator.
-2. Open Backup & Restore.
-3. Choose the JSON backup file.
-4. Click Restore selected backup.
-5. Sign in again to view the restored records.
-
-INSTALLATION
-------------
-1. Delete any previously extracted setup folder.
-2. Extract this complete ZIP using "Extract All".
-3. Double-click "Verify and Start Setup.cmd".
-4. Choose the required installation folder.
-5. Click Install and then Finish.
-
-Supported examples:
-- D:\
-- E:\RashmiApps\Environment Equipment Track
-- C:\My Software\Environment Equipment Track
-
-SETUP EXECUTABLE INTEGRITY
---------------------------
-Expected Setup.exe size: 225,613,824 bytes
-
-IMPORTANT
----------
-- Do not run Setup.exe from inside the ZIP preview.
-- Existing data is preserved unless the optional blank reset is selected.
-- Windows alert notifications and optional Windows startup are included.
-- XAMPP, Apache, MySQL and phpMyAdmin are not required.
-- This application is for Windows 10/11 64-bit.
-
-Version: 2.6.2
-Publisher: Rashmi Metaliks Limited
+SETUP EXECUTABLE
+Expected size: 225,613,824 bytes.
